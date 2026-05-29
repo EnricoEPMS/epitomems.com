@@ -1,0 +1,305 @@
+/* ============================================================
+   EPMS Design System — Tokens
+   colors_and_type.css
+   ------------------------------------------------------------
+   Single source of truth for color, type, spacing, radii,
+   borders, shadows (none) and motion.
+   ============================================================ */
+
+/* ---------- Webfonts ---------- */
+/* Google Fonts substitutes pending Enrico's pick.
+   Source Serif 4 → display
+   Geist          → body/UI
+   JetBrains Mono → tabular, metadata */
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  /* ---------- Color: raw ---------- */
+  --ink:         #14181C;   /* near-black, cool */
+  --ink-90:      #2A2F35;
+  --ink-70:      #3D434B;
+
+  --paper:       #F5F1E8;   /* warm off-white */
+  --paper-pure:  #FBF8F2;   /* slightly lighter, for cards on paper */
+  --paper-deep:  #ECE6D5;   /* slightly deeper, for inset/raised blocks */
+
+  --slate:       #5A6068;   /* mid grey, secondary text + rules */
+  --slate-60:    #8A8F95;   /* tertiary text, placeholders */
+  --slate-30:    #C8CACE;   /* hairline rules on paper */
+  --slate-15:    #E2E1DC;   /* subtle dividers on paper */
+
+  /* Accent — Marine blue. Pulled from blueprints, drafting ink and
+     navy contract folders. Distinct from --ink (which is a near-black). */
+  --marine:        #1B4965;   /* single accent — default */
+  --marine-bright: #2D6E94;   /* hover state */
+  --marine-deep:   #103040;   /* pressed/active state */
+  --marine-tint:   #DCE6ED;   /* surface tint, e.g. badge bg */
+
+  /* Back-compat aliases — old card files reference --ochre* */
+  --ochre:       var(--marine);
+  --ochre-bright:var(--marine-bright);
+  --ochre-deep:  var(--marine-deep);
+  --ochre-tint:  var(--marine-tint);
+
+  --rust:        #9C4221;   /* risk / negative semantic */
+  --rust-tint:   #F0DDD3;
+  --moss:        #4A5D3A;   /* resolved / positive semantic */
+  --moss-tint:   #DCE2D3;
+
+  /* ---------- Color: semantic ---------- */
+  --bg:                 var(--paper);
+  --bg-alt:             var(--paper-deep);
+  --bg-reverse:         var(--ink);
+  --surface-card:       var(--paper-pure);
+
+  --fg:                 var(--ink);
+  --fg-1:               var(--ink);          /* primary text */
+  --fg-2:               var(--slate);        /* secondary text */
+  --fg-3:               var(--slate-60);     /* tertiary / metadata */
+  --fg-on-reverse:      var(--paper);
+  --fg-on-reverse-2:    color-mix(in oklab, var(--paper) 70%, transparent);
+
+  --accent:             var(--marine);
+  --accent-hover:       var(--marine-bright);
+  --accent-press:       var(--marine-deep);
+  --accent-tint:        var(--marine-tint);
+
+  --rule:               var(--slate-30);     /* hairline */
+  --rule-strong:        var(--slate);
+  --rule-emphatic:      var(--ink);          /* under section labels */
+  --rule-divider:       var(--slate-15);
+
+  --risk:               var(--rust);
+  --resolved:           var(--moss);
+
+  /* ---------- Typography: families ---------- */
+  --font-display:  'Source Serif 4', 'Source Serif Pro', 'Iowan Old Style', 'Georgia', serif;
+  --font-body:     'Geist', ui-sans-serif, system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono:     'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* ---------- Type scale (px) ---------- */
+  --fs-11: 0.6875rem;  /* 11 — caps, mono tags */
+  --fs-13: 0.8125rem;  /* 13 — small UI, captions */
+  --fs-14: 0.875rem;   /* 14 — secondary UI */
+  --fs-16: 1rem;       /* 16 — body */
+  --fs-18: 1.125rem;   /* 18 — lead */
+  --fs-20: 1.25rem;    /* 20 — small heading */
+  --fs-24: 1.5rem;     /* 24 — h4 */
+  --fs-32: 2rem;       /* 32 — h3 */
+  --fs-44: 2.75rem;    /* 44 — h2 */
+  --fs-64: 4rem;       /* 64 — h1 */
+  --fs-88: 5.5rem;     /* 88 — display */
+
+  /* ---------- Line height ---------- */
+  --lh-tight:   1.05;
+  --lh-snug:    1.2;
+  --lh-normal:  1.4;
+  --lh-body:    1.6;
+  --lh-loose:   1.75;
+
+  /* ---------- Letter spacing ---------- */
+  --tracking-display:  -0.02em;   /* large serif */
+  --tracking-headline: -0.01em;
+  --tracking-normal:    0;
+  --tracking-caps:      0.08em;   /* mono small caps */
+  --tracking-wide:      0.12em;   /* section labels */
+
+  /* ---------- Font weight ---------- */
+  --fw-regular:    400;
+  --fw-medium:     500;
+  --fw-semibold:   600;
+  --fw-bold:       700;
+
+  /* ---------- Spacing (4px base) ---------- */
+  --space-1:   4px;
+  --space-2:   8px;
+  --space-3:   12px;
+  --space-4:   16px;
+  --space-5:   24px;
+  --space-6:   32px;
+  --space-7:   48px;
+  --space-8:   64px;
+  --space-9:   96px;
+  --space-10:  128px;
+
+  /* ---------- Radius ---------- */
+  --radius-0:   0px;       /* default — everything */
+  --radius-1:   2px;       /* mono tags, hairline pills */
+  --radius-2:   4px;       /* input fields, soft inline UI */
+  /* nothing larger exists by design */
+
+  /* ---------- Border ---------- */
+  --border-hairline: 1px solid var(--rule);
+  --border-strong:   1px solid var(--rule-strong);
+  --border-emphatic: 2px solid var(--rule-emphatic);
+  --border-accent:   1px solid var(--accent);
+
+  /* ---------- Shadows ---------- */
+  /* There are no shadows. Elevation is communicated through rules and whitespace.
+     The variables exist only so component code doesn't break if it references them. */
+  --shadow-none:  none;
+
+  /* ---------- Motion ---------- */
+  --ease:          cubic-bezier(.2, .8, .2, 1);
+  --dur-ui:        180ms;
+  --dur-content:   320ms;
+  --dur-press:     50ms;
+
+  /* ---------- Layout ---------- */
+  --content-max:   1200px;
+  --measure:       680px;
+  --header-h:      64px;
+  --section-pad:   96px;
+}
+
+/* ============================================================
+   Semantic typography classes
+   ============================================================ */
+
+html {
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--fg-1);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* — Display & headlines (serif) — */
+.display, h1.display {
+  font-family: var(--font-display);
+  font-size: var(--fs-88);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-display);
+  color: var(--fg-1);
+}
+
+h1, .h1 {
+  font-family: var(--font-display);
+  font-size: var(--fs-64);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-display);
+  color: var(--fg-1);
+}
+
+h2, .h2 {
+  font-family: var(--font-display);
+  font-size: var(--fs-44);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tracking-headline);
+  color: var(--fg-1);
+}
+
+h3, .h3 {
+  font-family: var(--font-display);
+  font-size: var(--fs-32);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tracking-headline);
+  color: var(--fg-1);
+}
+
+h4, .h4 {
+  font-family: var(--font-display);
+  font-size: var(--fs-24);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-snug);
+  color: var(--fg-1);
+}
+
+h5, .h5 {
+  font-family: var(--font-body);
+  font-size: var(--fs-20);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-normal);
+  color: var(--fg-1);
+}
+
+/* — Body & supporting — */
+.lead {
+  font-family: var(--font-body);
+  font-size: var(--fs-18);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-body);
+  color: var(--fg-1);
+  max-width: var(--measure);
+}
+
+p, .body {
+  font-family: var(--font-body);
+  font-size: var(--fs-16);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-body);
+  color: var(--fg-1);
+}
+
+.small, .caption {
+  font-family: var(--font-body);
+  font-size: var(--fs-13);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-normal);
+  color: var(--fg-2);
+}
+
+/* — Mono / tabular — */
+.mono, code, .tabular {
+  font-family: var(--font-mono);
+  font-size: var(--fs-14);
+  font-weight: var(--fw-regular);
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-1);
+}
+
+/* — Section label (signature device) — */
+.section-label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-11);
+  font-weight: var(--fw-medium);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  color: var(--fg-2);
+}
+
+.section-number {
+  font-family: var(--font-mono);
+  font-size: var(--fs-11);
+  font-weight: var(--fw-semibold);
+  color: var(--accent);
+  letter-spacing: var(--tracking-caps);
+}
+
+/* — Links — */
+a, .link {
+  color: var(--fg-1);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--rule);
+  transition: color var(--dur-ui) var(--ease), text-decoration-color var(--dur-ui) var(--ease);
+}
+
+a:hover, .link:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+/* — Reverse (on ink background) — */
+.reverse {
+  background: var(--bg-reverse);
+  color: var(--fg-on-reverse);
+}
+.reverse h1, .reverse h2, .reverse h3, .reverse h4, .reverse h5,
+.reverse p, .reverse .body, .reverse .lead { color: var(--fg-on-reverse); }
+.reverse .small, .reverse .caption, .reverse .section-label { color: var(--fg-on-reverse-2); }
+.reverse a, .reverse .link { color: var(--fg-on-reverse); text-decoration-color: var(--fg-on-reverse-2); }
+.reverse a:hover { color: var(--accent-hover); text-decoration-color: var(--accent-hover); }
+
+/* — Drafting grid texture — */
+.drafting-grid {
+  background-image: radial-gradient(circle, var(--slate-30) 1px, transparent 1px);
+  background-size: 8px 8px;
+  background-position: 0 0;
+}
